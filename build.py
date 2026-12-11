@@ -30,7 +30,9 @@ for s in screens:
         raise SystemExit(f"Screen {s['id']} has unknown module '{s['mod']}'")
 
 def as_json(obj):
-    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    # Indented so docs/index.html stays readable. "</" is escaped so the data
+    # can never close its <script> tag early.
+    return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 template = (SRC / "template_head.html").read_text(encoding="utf-8") + (SRC / "app.html").read_text(encoding="utf-8")
 html = template.replace("__DATA__", as_json(screens)).replace("__META__", as_json(meta))
